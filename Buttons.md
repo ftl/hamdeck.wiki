@@ -1,4 +1,8 @@
-# hamlib.SetMode
+# Hamlib
+
+The following buttons allow to control a radio through the Hamlib network protocol (model #2). To enable those buttons you need to provide the `--hamlib` command line parameter with a hostname and port number of the rigctld server you want to control, e.g. `--hamlib=192.168.1.44:4532`.
+
+## hamlib.SetMode
 
 This button sets the mode of your TRX. It shows a label and indicates if the corresponding mode is active. A long-press on this button sets the current VFO to the center of the band section corresponding to the button's mode, according the IARU Region 1 bandplan.
 
@@ -14,7 +18,7 @@ Example:
 
 The `label` property is optional. If it is omitted, the button shows the corresponding mode instead.
 
-# hamlib.ToggleMode
+## hamlib.ToggleMode
 
 This button toggles between two modes. It shows two labels. The label of the currently selected mode is rendered with a larger font. If one of both modes is currently active, the button is rendered inverted. A long-press on this button sets the current VFO to the center of the band section corresponding to the button's selected mode, according the IARU Region 1 bandplan.
 
@@ -32,7 +36,7 @@ Example:
 
 The `label1` and `label2` properties are optional. If they are omitted, the button shows the corresponding mode instead.
 
-# hamlib.Set
+## hamlib.Set
 
 This button allows to send a command to the rigctld server, for example `\vfo_op BAND_UP` to switch to the next band upwards.
 
@@ -49,7 +53,7 @@ Example:
 
 The `command` property contains the extended name of the command, the `args` property takes an array of arguments. For more details about the Hamlib commands, see `man rigctl(1)`.
 
-# hamlib.SwitchToBand
+## hamlib.SwitchToBand
 
 This button uses the Hamlib commands `vfo_op BAND_UP` and `vfo_op BAND_DOWN` to switch to a specific band. Those commands are not supported for all radios.
 
@@ -62,7 +66,7 @@ Example:
 }
 ```
 
-# hamlib.SetPowerLevel
+## hamlib.SetPowerLevel
 
 This button allows you to set the power level of your TRX to a specific value.
 
@@ -78,7 +82,7 @@ Example:
 
 The content of the `value` property depends on your radio. To find the correct values, manually set the output level and then retrieve the value using `rigctl -m <your radio model number> [whatever options you need to connect to your radio] RFPOWER`
 
-# hamlib.MOX
+## hamlib.MOX
 
 This button switches between transmitting and receiveing ("manuall operated transmit"). It indicates the transmitting mode by flashing.
 
@@ -90,7 +94,7 @@ Example:
 }
 ```
 
-# hamlib.SetVFO
+## hamlib.SetVFO
 
 This button switches to a specific VFO.
 
