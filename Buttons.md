@@ -6,6 +6,8 @@ The following buttons allow to control a radio through the Hamlib network protoc
 
 This button sets the mode of your TRX. It shows a label and indicates if the corresponding mode is active. A long-press on this button sets the current VFO to the center of the band section corresponding to the button's mode, according the IARU Region 1 bandplan.
 
+The button is highlighted in blue to indicate that your frequency is in the band portion corresponding to the button's mode, but you have a different mode selected (according to the IARU region 1 bandplan).
+
 Example:
 ```
 {
@@ -20,7 +22,9 @@ The `label` property is optional. If it is omitted, the button shows the corresp
 
 ## hamlib.ToggleMode
 
-This button toggles between two modes. It shows two labels. The label of the currently selected mode is rendered with a larger font. If one of both modes is currently active, the button is rendered inverted. A long-press on this button sets the current VFO to the center of the band section corresponding to the button's selected mode, according the IARU Region 1 bandplan.
+This button toggles between two modes. It shows two labels. The label of the currently selected mode is rendered with a larger font. If one of both modes is currently active, the button is rendered inverted. A long-press on this button sets the current VFO to the center of the band section corresponding to the button's selected mode, according the IARU region 1 bandplan.
+
+The button is highlighted in blue to indicate that your frequency is in the band portion corresponding to one of the button's modes, but you have a different mode selected.
 
 Example:
 ```
@@ -55,7 +59,7 @@ The `command` property contains the extended name of the command, the `args` pro
 
 ## hamlib.SwitchToBand
 
-This button uses the Hamlib commands `vfo_op BAND_UP` and `vfo_op BAND_DOWN` to switch to a specific band. Those commands are not supported for all radios.
+This button uses the Hamlib commands `vfo_op BAND_UP` and `vfo_op BAND_DOWN` to switch to a specific band. Those commands are not supported for all radios. If you radio does not support it, the button changes the frequency into the desired band, to the center of the band portion corresponding to the currently selected mode.
 
 Example:
 ```
@@ -107,3 +111,26 @@ Example:
   "vfo": "VFOA"
 }
 ```
+
+# TCI
+
+The following buttons allow to control the ExpertSDR software using the TCI protocol. To enable those buttons you need to provide the `--tci` command line parameter with a hostname and port number of the ExpertSDR software you want to control, e.g. `--tci=192.168.1.44:40001`.
+
+## tci.SetMode
+
+## tci.ToggleMode
+
+## tci.MOX
+
+## tci.Tune
+
+## tci.Mute
+
+## tci.SetDrive
+
+## tci.IncrementDrive
+
+## tci.IncrementVolume
+
+## tci.SwitchToBand
+
