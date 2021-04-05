@@ -59,7 +59,7 @@ The `command` property contains the extended name of the command, the `args` pro
 
 ## hamlib.SwitchToBand
 
-This button uses the Hamlib commands `vfo_op BAND_UP` and `vfo_op BAND_DOWN` to switch to a specific band. Those commands are not supported for all radios. If you radio does not support it, the button changes the frequency into the desired band, to the center of the band portion corresponding to the currently selected mode.
+This button uses the Hamlib commands `vfo_op BAND_UP` and `vfo_op BAND_DOWN` to switch to a specific band. Those commands are not supported for all radios. If you radio does not support it, the button changes the frequency into the desired band, to the center of the band portion corresponding to the currently selected mode (according to the IARU region 1 bandplan).
 
 Example:
 ```
@@ -118,6 +118,10 @@ The following buttons allow to control the ExpertSDR software using the TCI prot
 
 ## tci.SetMode
 
+This button sets the mode of your TRX. It shows a label and indicates if the corresponding mode is active. A long-press on this button sets the current VFO to the center of the band section corresponding to the button's mode, according the IARU Region 1 bandplan.
+
+The button is highlighted in blue to indicate that your frequency is in the band portion corresponding to the button's mode, but you have a different mode selected (according to the IARU region 1 bandplan).
+
 Example:
 ```
 {
@@ -127,8 +131,13 @@ Example:
   "label": "CW"
 }
 ```
+The `label` property is optional. If it is omitted, the button shows the corresponding mode instead.
 
 ## tci.ToggleMode
+
+This button toggles between two modes. It shows two labels. The label of the currently selected mode is rendered with a larger font. If one of both modes is currently active, the button is rendered inverted. A long-press on this button sets the current VFO to the center of the band section corresponding to the button's selected mode, according the IARU region 1 bandplan.
+
+The button is highlighted in blue to indicate that your frequency is in the band portion corresponding to one of the button's modes, but you have a different mode selected.
 
 Example:
 ```
@@ -142,7 +151,11 @@ Example:
 }
 ```
 
+The label1 and label2 properties are optional. If they are omitted, the button shows the corresponding mode instead.
+
 ## tci.MOX
+
+This button switches between transmitting and receiveing ("manuall operated transmit"). It indicates the transmitting mode by flashing.
 
 Example:
 ```
@@ -154,6 +167,8 @@ Example:
 
 ## tci.Tune
 
+This button switches the tuning transmission of ExpertSDR. It indicates the transmitting mode by flashing.
+
 Example:
 ```
 {
@@ -163,6 +178,8 @@ Example:
 ```
 
 ## tci.Mute
+
+This button mutes the main volume of ExpertSDR.
 
 Example:
 ```
@@ -174,12 +191,23 @@ Example:
 
 ## tci.SetDrive
 
+This button sets the drive level to a specific value. It indicates if this specific value is currently selected.
+
 Example:
 ```
-
+{
+  "type": "tci.SetDrive",
+  "index": 15,
+  "value": 50,
+  "label": "50%"
+}
 ```
 
 ## tci.IncrementDrive
+
+This button increments or decrements the drive level by a specific value. If it is set up for incrementing (positive increment value) and the current drive level is 100 (the maximum value), this button shows "100%" instead of the configured label. If it is set up for decrementing (negative increment value) and the current drive level is 0 (the minimum value), this button shows "0%" instead of the configured label.
+
+A long-press on this button sets the drive level to the maximum or minimum value, depending on the configured increment value.
 
 Example:
 ```
@@ -195,6 +223,8 @@ The `increment` property can also be negative to decrement the drive level.
 
 ## tci.IncrementVolume
 
+This button increments or decrements the main volume of ExpertSDR. If it is set up for incrementing (positive increment value) and the current volume is 0dB (the maximum value), this button shows "0dB" instead of the configured label. If it is set up for decrementing (negative increment value) and the current volume is -60dB (the minimum value), this button shows "-60dB" instead of the configured label.
+
 Example:
 ```
 {
@@ -209,6 +239,8 @@ The `increment` property can also be negative to decrement the volume.
 
 ## tci.SwitchToBand
 
+This button switches to a specific band. Because TCI currently does not support band switching, the button changes the frequency into the desired band, to the center of the band portion corresponding to the currently selected mode (according to the IARU region 1 bandplan).
+
 Example:
 ```
 {
@@ -217,4 +249,3 @@ Example:
   "band": "80m"
 }
 ```
-
