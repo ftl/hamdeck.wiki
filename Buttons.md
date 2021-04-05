@@ -118,19 +118,103 @@ The following buttons allow to control the ExpertSDR software using the TCI prot
 
 ## tci.SetMode
 
+Example:
+```
+{
+  "type": "tci.SetMode",
+  "index": 8,
+  "mode": "cw",
+  "label": "CW"
+}
+```
+
 ## tci.ToggleMode
+
+Example:
+```
+{
+  "type": "tci.ToggleMode",
+  "index": 9,
+  "mode1": "digl",
+  "label1": "DataL",
+  "mode2": "digu",
+  "label2": "DataU"
+}
+```
 
 ## tci.MOX
 
+Example:
+```
+{
+  "type": "tci.MOX",
+  "index": 31
+}
+```
+
 ## tci.Tune
+
+Example:
+```
+{
+  "type": "tci.Tune",
+  "index": 30
+}
+```
 
 ## tci.Mute
 
+Example:
+```
+{
+  "type": "tci.Mute",
+  "index": 24
+}
+```
+
 ## tci.SetDrive
+
+Example:
+```
+
+```
 
 ## tci.IncrementDrive
 
+Example:
+```
+{
+  "type": "tci.IncrementDrive",
+  "index": 14,
+  "label": "P -",
+  "increment": -5
+}
+```
+
+The `increment` property can also be negative to decrement the drive level.
+
 ## tci.IncrementVolume
 
+Example:
+```
+{
+  "type": "tci.IncrementVolume",
+  "index": 26,
+  "label": "Main",
+  "increment": 5
+}
+```
+
+The `increment` property can also be negative to decrement the volume.
+
 ## tci.SwitchToBand
+
+Example:
+```
+{
+  "type": "tci.SwitchToBand",
+  "index": 0,
+  "band": "80m"
+}
+```
 
