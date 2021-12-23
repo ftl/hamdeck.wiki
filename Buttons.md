@@ -153,6 +153,27 @@ Example:
 
 The label1 and label2 properties are optional. If they are omitted, the button shows the corresponding mode instead.
 
+## tci.SetFilter
+
+This button allows to select a specific filter band for the AF using a bottom and a top frequency. It can also switch the mode.
+
+The button has an icon (filter, filter_small, filter_medium, filter_usb, filter_small_usb, filter_lsb, filter_small_lsb) and a text label.
+
+The button is highlighted in blue to indicate that your frequency is in the band portion corresponding to one of the button's modes, but you have a different mode selected.
+
+Example:
+```
+{
+  "type": "tci.SetFilter",
+  "index": 19,
+  "label": "CW 100",
+  "icon": "filter_small",
+  "bottom_frequency": -50,
+  "top_frequency": 50,
+  "mode": "cw"
+}
+```
+
 ## tci.MOX
 
 This button switches between transmitting and receiveing ("manuall operated transmit"). It indicates the transmitting mode by flashing.
